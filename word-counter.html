@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Counter | Count Words & Characters Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4895ef;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4cc9f0;
+            --warning-color: #f72585;
+            --border-radius: 8px;
+            --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .container {
+            max-width: 1900px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark-color);
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .tool-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .input-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            min-height: 200px;
+            resize: vertical;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .action-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn {
+                width: 100%;
+            }
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top shadow-sm">
+        <div class="container-fluid">
+            <a href="#" class="logo">
+                <i class="fas fa-font"></i>
+                <span>Word Counter</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <h1>Word Counter Tool</h1>
+            <p>Count words, characters, sentences, and more in your text with our free online word counter</p>
+        </section>
+
+        <section class="tool-container">
+            <div class="input-group">
+                <label for="textInput">Enter your text below</label>
+                <textarea id="textInput" class="form-control" placeholder="Type or paste your text here...">This is a sample text to demonstrate the word counter tool. It will count words, characters, sentences, and paragraphs. Try typing or pasting your own text to see real-time results!
+
+The tool is perfect for writers, students, and professionals who need to meet specific word counts or analyze their text.</textarea>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div id="wordCount" class="stat-value">0</div>
+                    <div class="stat-label">Words</div>
+                </div>
+                <div class="stat-card">
+                    <div id="characterCount" class="stat-value">0</div>
+                    <div class="stat-label">Characters</div>
+                </div>
+                <div class="stat-card">
+                    <div id="characterNoSpaces" class="stat-value">0</div>
+                    <div class="stat-label">Characters (no spaces)</div>
+                </div>
+                <div class="stat-card">
+                    <div id="sentenceCount" class="stat-value">0</div>
+                    <div class="stat-label">Sentences</div>
+                </div>
+                <div class="stat-card">
+                    <div id="paragraphCount" class="stat-value">0</div>
+                    <div class="stat-label">Paragraphs</div>
+                </div>
+                <div class="stat-card">
+                    <div id="readingTime" class="stat-value">0</div>
+                    <div class="stat-label">Reading Time (min)</div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="clearBtn" class="btn btn-secondary">
+                    <i class="fas fa-broom"></i> Clear Text
+                </button>
+                <button id="copyBtn" class="btn btn-primary">
+                    <i class="fas fa-copy"></i> Copy Text
+                </button>
+                <button id="pasteBtn" class="btn btn-primary">
+                    <i class="fas fa-paste"></i> Paste Text
+                </button>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <i class="fas fa-tachometer-alt"></i>
+                <h3>Real-time Counting</h3>
+                <p>Get instant word and character counts as you type with our responsive counter.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-chart-bar"></i>
+                <h3>Detailed Statistics</h3>
+                <p>Track words, characters, sentences, paragraphs, and reading time in one place.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-lock"></i>
+                <h3>Privacy Protected</h3>
+                <p>Your text never leaves your browser - all processing happens locally.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer style="background-color: #f8f9fa; margin-top: 40px; padding: 50px 20px; font-family: 'Segoe UI', sans-serif; box-shadow: 0 -1px 6px rgba(0,0,0,0.1);">
+        <div class="container">
+            <div class="row text-center text-md-start">
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-dark">Tools</h5>
+                    <ul class="list-unstyled" style="line-height: 2;">
+                        <li><a href="merge.html" class="text-decoration-none text-primary">Merge PDF</a></li>
+                        <li><a href="compress.html" class="text-decoration-none text-primary">Compress PDF</a></li>
+                        <li><a href="pdf-to-word.html" class="text-decoration-none text-primary">PDF to Word</a></li>
+                        <li><a href="color-picker.html" class="text-decoration-none text-primary">Color Picker</a></li>
+                        <li><a href="qr-generator.html" class="text-decoration-none text-primary">Other Free Tools</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-dark">Get in Touch</h5>
+                    <ul class="list-unstyled" style="line-height: 2;">
+                        <li>Email: <a href="Mywebsite@pdftoolsonline.com" class="text-primary">Mywebsite@pdftoolsonline.com</a></li>
+                        <li><a href="contact.html" class="text-primary text-decoration-none">Contact Form</a></li>
+                        <li>Feedback Welcome</li>
+                        <li>Secure & Anonymous</li>
+                        <li>Support: Mon–Sat, 9am–6pm</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-dark">Subscribe to Newsletter</h5>
+                    <p style="color: #495057;">Get the latest updates on our tools and features.</p>
+                    <form class="d-flex flex-column flex-sm-row" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <input type="email" class="form-control me-sm-2 mb-2 mb-sm-0" placeholder="Enter your email" required>
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <hr style="margin: 30px 0; border-color: #dee2e6;">
+            <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <div class="social-icons mb-3 mb-md-0">
+                    <a href="https://facebook.com/yourprofile" target="_blank" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/yourprofile" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://instagram.com/yourprofile" target="_blank" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+                <div class="text-center text-muted">
+                    <small>&copy; 2025 Flexwave software PDFTools. We<span>❤️</span>PDF — All Rights Reserved.</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const textInput = document.getElementById('textInput');
+            const wordCount = document.getElementById('wordCount');
+            const characterCount = document.getElementById('characterCount');
+            const characterNoSpaces = document.getElementById('characterNoSpaces');
+            const sentenceCount = document.getElementById('sentenceCount');
+            const paragraphCount = document.getElementById('paragraphCount');
+            const readingTime = document.getElementById('readingTime');
+            const clearBtn = document.getElementById('clearBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const pasteBtn = document.getElementById('pasteBtn');
+
+            // Initial count
+            updateCounts();
+
+            // Update counts on input
+            textInput.addEventListener('input', updateCounts);
+
+            // Clear button
+            clearBtn.addEventListener('click', function() {
+                textInput.value = '';
+                updateCounts();
+            });
+
+            // Copy button
+            copyBtn.addEventListener('click', function() {
+                textInput.select();
+                navigator.clipboard.writeText(textInput.value);
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                }, 2000);
+            });
+
+            // Paste button
+            pasteBtn.addEventListener('click', async function() {
+                try {
+                    const clipboardText = await navigator.clipboard.readText();
+                    textInput.value = clipboardText;
+                    updateCounts();
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check"></i> Pasted!';
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                    }, 2000);
+                } catch (err) {
+                    alert('Failed to read clipboard. Please paste manually.');
+                }
+            });
+
+            function updateCounts() {
+                const text = textInput.value;
+                
+                // Word count (counts sequences of letters/numbers separated by whitespace)
+                const words = text.match(/\S+/g) || [];
+                wordCount.textContent = words.length;
+                
+                // Character counts
+                characterCount.textContent = text.length;
+                characterNoSpaces.textContent = text.replace(/\s+/g, '').length;
+                
+                // Sentence count (naive implementation)
+                const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0);
+                sentenceCount.textContent = sentences.length;
+                
+                // Paragraph count
+                const paragraphs = text.split(/\n+/).filter(p => p.trim().length > 0);
+                paragraphCount.textContent = paragraphs.length;
+                
+                // Reading time (average 200 words per minute)
+                const minutes = Math.ceil(words.length / 200);
+                readingTime.textContent = minutes;
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

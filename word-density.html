@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Density Analyzer | Keyword Frequency Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4895ef;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4cc9f0;
+            --warning-color: #f72585;
+            --border-radius: 8px;
+            --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .container {
+            max-width: 1900px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark-color);
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .tool-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .input-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            min-height: 200px;
+            resize: vertical;
+        }
+
+        .options-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .results-container {
+            margin-top: 2rem;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .results-table th, .results-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .results-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .results-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .word-frequency {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .action-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn {
+                width: 100%;
+            }
+            .features {
+                grid-template-columns: 1fr;
+            }
+            .options-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top shadow-sm">
+        <div class="container-fluid">
+            <a href="#" class="logo">
+                <i class="fas fa-chart-pie"></i>
+                <span>Word Density Analyzer</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Word Density</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <h1>Word Density Analyzer</h1>
+            <p>Analyze keyword density and frequency in your text to optimize content for SEO and readability</p>
+        </section>
+
+        <section class="tool-container">
+            <div class="input-group">
+                <label for="textInput">Enter your text below</label>
+                <textarea id="textInput" class="form-control" placeholder="Paste your article, essay, or any text content here...">Search engine optimization (SEO) is the process of improving the quality and quantity of website traffic to a website or a web page from search engines. SEO targets unpaid traffic (known as "natural" or "organic" results) rather than direct traffic or paid traffic. 
+
+SEO is about understanding what people are searching for online, the answers they are seeking, the words they're using, and the type of content they wish to consume. Knowing the answers to these questions will allow you to connect to the people who are searching online for the solutions you offer.
+
+SEO differs from local search engine optimization in that the latter is focused on optimizing a business' online presence so that its web pages will be displayed by search engines when users enter local searches for its products or services. The former instead is more focused on websites or web pages in general.</textarea>
+            </div>
+
+            <div class="options-group">
+                <div class="option-item">
+                    <input type="checkbox" id="ignoreCase" checked>
+                    <label for="ignoreCase">Ignore case</label>
+                </div>
+                <div class="option-item">
+                    <input type="checkbox" id="ignoreCommon" checked>
+                    <label for="ignoreCommon">Ignore common words</label>
+                </div>
+                <div class="option-item">
+                    <label for="minLength">Min word length:</label>
+                    <input type="number" id="minLength" min="1" max="20" value="3" style="width: 60px;">
+                </div>
+                <div class="option-item">
+                    <label for="limitResults">Show top:</label>
+                    <input type="number" id="limitResults" min="5" max="100" value="20" style="width: 60px;">
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="analyzeBtn" class="btn btn-primary">
+                    <i class="fas fa-chart-bar"></i> Analyze Text
+                </button>
+                <button id="clearBtn" class="btn btn-secondary">
+                    <i class="fas fa-broom"></i> Clear Text
+                </button>
+                <button id="copyBtn" class="btn btn-secondary">
+                    <i class="fas fa-copy"></i> Copy Results
+                </button>
+            </div>
+
+            <div id="resultsContainer" class="results-container" style="display: none;">
+                <div class="results-header">
+                    <h3>Word Frequency Analysis</h3>
+                    <div id="totalWords">Total words: 0</div>
+                </div>
+                <div class="table-responsive">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Word</th>
+                                <th>Count</th>
+                                <th>Density</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTable">
+                            <!-- Results will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <i class="fas fa-search"></i>
+                <h3>Keyword Insights</h3>
+                <p>Discover which words appear most frequently in your text to optimize for SEO and readability.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-sliders-h"></i>
+                <h3>Customizable Analysis</h3>
+                <p>Adjust settings to ignore common words, set minimum length, and control case sensitivity.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-lock"></i>
+                <h3>Privacy Guaranteed</h3>
+                <p>Your text is processed in your browser and never sent to any servers.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer style="background-color: #f8f9fa; margin-top: 40px; padding: 50px 20px; font-family: 'Segoe UI', sans-serif; box-shadow: 0 -1px 6px rgba(0,0,0,0.1);">
+        <div class="container">
+            <div class="row text-center text-md-start">
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-dark">Tools</h5>
+                    <ul class="list-unstyled" style="line-height: 2;">
+                        <li><a href="merge.html" class="text-decoration-none text-primary">Merge PDF</a></li>
+                        <li><a href="compress.html" class="text-decoration-none text-primary">Compress PDF</a></li>
+                        <li><a href="pdf-to-word.html" class="text-decoration-none text-primary">PDF to Word</a></li>
+                        <li><a href="color-picker.html" class="text-decoration-none text-primary">Color Picker</a></li>
+                        <li><a href="qr-generator.html" class="text-decoration-none text-primary">Other Free Tools</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-dark">Get in Touch</h5>
+                    <ul class="list-unstyled" style="line-height: 2;">
+                        <li>Email: <a href="Mywebsite@pdftoolsonline.com" class="text-primary">Mywebsite@pdftoolsonline.com</a></li>
+                        <li><a href="contact.html" class="text-primary text-decoration-none">Contact Form</a></li>
+                        <li>Feedback Welcome</li>
+                        <li>Secure & Anonymous</li>
+                        <li>Support: Mon–Sat, 9am–6pm</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-dark">Subscribe to Newsletter</h5>
+                    <p style="color: #495057;">Get the latest updates on our tools and features.</p>
+                    <form class="d-flex flex-column flex-sm-row" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <input type="email" class="form-control me-sm-2 mb-2 mb-sm-0" placeholder="Enter your email" required>
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <hr style="margin: 30px 0; border-color: #dee2e6;">
+            <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <div class="social-icons mb-3 mb-md-0">
+                    <a href="https://facebook.com/yourprofile" target="_blank" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/yourprofile" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://instagram.com/yourprofile" target="_blank" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+                <div class="text-center text-muted">
+                    <small>&copy; 2025 Flexwave software PDFTools. We<span>❤️</span>PDF — All Rights Reserved.</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const textInput = document.getElementById('textInput');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const resultsTable = document.getElementById('resultsTable');
+            const totalWordsEl = document.getElementById('totalWords');
+            const ignoreCase = document.getElementById('ignoreCase');
+            const ignoreCommon = document.getElementById('ignoreCommon');
+            const minLength = document.getElementById('minLength');
+            const limitResults = document.getElementById('limitResults');
+
+            // Common words to ignore (can be expanded)
+            const commonWords = new Set([
+                'a', 'an', 'the', 'and', 'or', 'but', 'if', 'then', 'else', 'when',
+                'at', 'by', 'for', 'in', 'of', 'on', 'to', 'with', 'from', 'as',
+                'is', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had',
+                'do', 'does', 'did', 'will', 'would', 'should', 'can', 'could', 'may', 'might',
+                'i', 'you', 'he', 'she', 'it', 'we', 'they', 'me', 'him', 'her',
+                'us', 'them', 'my', 'your', 'his', 'its', 'our', 'their', 'this', 'that',
+                'these', 'those', 'there', 'here', 'what', 'which', 'who', 'whom', 'whose',
+                'where', 'when', 'why', 'how'
+            ]);
+
+            // Initial analysis if there's text
+            if (textInput.value.trim()) {
+                analyzeText();
+            }
+
+            // Analyze button click
+            analyzeBtn.addEventListener('click', analyzeText);
+
+            // Clear button
+            clearBtn.addEventListener('click', function() {
+                textInput.value = '';
+                resultsContainer.style.display = 'none';
+            });
+
+            // Copy button
+            copyBtn.addEventListener('click', function() {
+                const resultsText = Array.from(resultsTable.querySelectorAll('tr'))
+                    .map(row => {
+                        const cells = row.querySelectorAll('td');
+                        return `${cells[0].textContent}\t${cells[1].textContent}\t${cells[2].textContent}`;
+                    })
+                    .join('\n');
+                
+                const header = "Word\tCount\tDensity\n";
+                navigator.clipboard.writeText(header + resultsText);
+                
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                }, 2000);
+            });
+
+            function analyzeText() {
+                const text = textInput.value;
+                if (!text.trim()) {
+                    alert('Please enter some text to analyze');
+                    return;
+                }
+
+                // Process text based on options
+                let words = text.match(/\b[\w']+\b/g) || [];
+                const totalWords = words.length;
+                
+                if (totalWords === 0) {
+                    resultsContainer.style.display = 'none';
+                    return;
+                }
+
+                // Process words
+                const wordCounts = {};
+                words.forEach(word => {
+                    // Apply options
+                    let processedWord = ignoreCase.checked ? word.toLowerCase() : word;
+                    processedWord = processedWord.replace(/^['"]+|['"]+$/g, ''); // Remove surrounding quotes
+                    
+                    // Skip if word doesn't meet criteria
+                    if (processedWord.length < minLength.value) return;
+                    if (ignoreCommon.checked && commonWords.has(processedWord.toLowerCase())) return;
+                    
+                    // Count the word
+                    wordCounts[processedWord] = (wordCounts[processedWord] || 0) + 1;
+                });
+
+                // Convert to array and sort
+                const sortedWords = Object.entries(wordCounts)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, parseInt(limitResults.value));
+
+                // Display results
+                resultsTable.innerHTML = '';
+                sortedWords.forEach(([word, count]) => {
+                    const density = ((count / totalWords) * 100).toFixed(2) + '%';
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${word}</td>
+                        <td class="word-frequency">${count}</td>
+                        <td>${density}</td>
+                    `;
+                    resultsTable.appendChild(row);
+                });
+
+                totalWordsEl.textContent = `Total words: ${totalWords}`;
+                resultsContainer.style.display = 'block';
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

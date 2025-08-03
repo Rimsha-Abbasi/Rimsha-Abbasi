@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Pro Editor | Advanced PDF Editing Tool</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.min.js"></script>
+  <style>
+    :root {
+      --primary-color: #4361ee;
+      --secondary-color: #3f37c9;
+      --accent-color: #4895ef;
+      --light-color: #f8f9fa;
+      --dark-color: #212529;
+      --success-color: #4cc9f0;
+      --warning-color: #f72585;
+      --border-radius: 8px;
+      --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--dark-color);
+      line-height: 1.6;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .logo i {
+      font-size: 1.8rem;
+    }
+
+
+
+    .container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      flex: 1;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--dark-color);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #555;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+
+    .editor-container {
+      display: flex;
+      flex-direction: column;
+      background-color: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      overflow: hidden;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 1rem;
+      background-color: #f5f5f5;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .tool-group {
+      display: flex;
+      gap: 0.5rem;
+      padding-right: 1rem;
+      margin-right: 1rem;
+      border-right: 1px solid #ddd;
+      align-items: center;
+    }
+
+    .tool-group:last-child {
+      border-right: none;
+      margin-right: 0;
+      padding-right: 0;
+    }
+
+    .tool-btn {
+      padding: 0.5rem;
+      border: none;
+      background: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+    }
+
+    .tool-btn:hover {
+      background-color: rgba(67, 97, 238, 0.1);
+    }
+
+    .tool-btn.active {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .tool-btn i {
+      font-size: 1rem;
+    }
+
+    .tool-select {
+      padding: 0.3rem 0.5rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .tool-color {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .tool-separator {
+      width: 1px;
+      background-color: #ddd;
+      margin: 0 0.5rem;
+    }
+
+    .main-content {
+      display: flex;
+      height: calc(100vh - 300px);
+      min-height: 500px;
+    }
+
+    .sidebar {
+      width: 250px;
+      padding: 1rem;
+      border-right: 1px solid #eee;
+      overflow-y: auto;
+    }
+
+    .sidebar-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .sidebar-section h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: var(--dark-color);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sidebar-section h3 i {
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    .page-thumbnail {
+      width: 100%;
+      margin-bottom: 0.5rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .page-thumbnail:hover {
+      border-color: var(--primary-color);
+    }
+
+    .page-thumbnail.active {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.3);
+    }
+
+    .pdf-viewer-container {
+      flex: 1;
+      padding: 1rem;
+      overflow: auto;
+      position: relative;
+      background-color: #f9f9f9;
+    }
+
+    .pdf-viewer {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pdf-page {
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      position: relative;
+      background-color: white;
+    }
+
+    .pdf-page canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .upload-area {
+      border: 2px dashed #ccc;
+      border-radius: var(--border-radius);
+      padding: 3rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      margin: 1rem;
+    }
+
+    .upload-area:hover {
+      border-color: var(--primary-color);
+      background-color: rgba(67, 97, 238, 0.05);
+    }
+
+    .upload-area i {
+      font-size: 3rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .upload-area h3 {
+      margin-bottom: 0.5rem;
+      color: var(--dark-color);
+    }
+
+    .upload-area p {
+      color: #777;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem;
+      background-color: #f5f5f5;
+      border-top: 1px solid #ddd;
+    }
+
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--secondary-color);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: white;
+      color: var(--primary-color);
+      border: 1px solid var(--primary-color);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(67, 97, 238, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .loading {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 10;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(67, 97, 238, 0.2);
+      border-radius: 50%;
+      border-top-color: var(--primary-color);
+      animation: spin 1s ease-in-out infinite;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    footer {
+      background-color: var(--dark-color);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .social-links a {
+      color: white;
+      font-size: 1.2rem;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      color: var(--accent-color);
+    }
+
+    .copyright {
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    /* Annotation styles */
+    .annotation {
+      position: absolute;
+      cursor: move;
+    }
+
+    .text-annotation {
+      padding: 4px;
+      background-color: rgba(255, 255, 0, 0.3);
+      border: 1px dashed #999;
+    }
+
+    .highlight-annotation {
+      background-color: rgba(255, 255, 0, 0.3);
+    }
+
+    .strikeout-annotation {
+      height: 2px;
+      background-color: red;
+      transform: translateY(-50%);
+    }
+
+    .underline-annotation {
+      height: 2px;
+      background-color: blue;
+      transform: translateY(100%);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .main-content {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        overflow-x: auto;
+        padding: 0.5rem;
+      }
+
+      .sidebar-section {
+        margin-bottom: 0;
+        margin-right: 1.5rem;
+        min-width: 150px;
+      }
+
+      .page-thumbnail {
+        width: 80px;
+        height: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+
+      nav ul {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .toolbar {
+        gap: 0.3rem;
+        padding: 0.5rem;
+      }
+
+      .tool-group {
+        padding-right: 0.5rem;
+        margin-right: 0.5rem;
+      }
+
+      .tool-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0.3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top shadow-sm">
+    <div class="container-fluid">
+      <a href="#" class="logo">
+        <i class="fas fa-file-pdf"></i>
+        <span>PDF Pro Editor</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact Us</a>
+          </li>
+
+         
+        </ul>
+
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero">
+      <h1>Advanced PDF Editor</h1>
+      <p>Edit, annotate, and modify your PDF documents directly in your browser. No installation required.</p>
+    </section>
+
+    <div class="editor-container">
+      <div class="toolbar">
+        <div class="tool-group">
+          <button class="tool-btn" id="openFile" title="Open PDF">
+            <i class="fas fa-folder-open"></i>
+          </button>
+          <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+        </div>
+
+        <div class="tool-separator"></div>
+
+        <div class="tool-group">
+          <button class="tool-btn" id="zoomIn" title="Zoom In">
+            <i class="fas fa-search-plus"></i>
+          </button>
+          <button class="tool-btn" id="zoomOut" title="Zoom Out">
+            <i class="fas fa-search-minus"></i>
+          </button>
+          <button class="tool-btn" id="zoomFit" title="Fit to Width">
+            <i class="fas fa-expand"></i>
+          </button>
+          <button class="tool-btn" id="zoomActual" title="Actual Size">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+
+        <div class="tool-separator"></div>
+
+        <div class="tool-group">
+          <button class="tool-btn" id="prevPage" title="Previous Page">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <span id="pageNum">1</span>
+          <span>/</span>
+          <span id="pageCount">0</span>
+          <button class="tool-btn" id="nextPage" title="Next Page">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="tool-separator"></div>
+
+        <div class="tool-group">
+          <button class="tool-btn" id="textSelectTool" title="Text Selection Tool">
+            <i class="fas fa-mouse-pointer"></i>
+          </button>
+          <button class="tool-btn" id="handTool" title="Hand Tool">
+            <i class="fas fa-hand-paper"></i>
+          </button>
+        </div>
+
+        <div class="tool-separator"></div>
+
+        <div class="tool-group">
+          <button class="tool-btn" id="highlightTool" title="Highlight Text">
+            <i class="fas fa-highlighter"></i>
+          </button>
+          <button class="tool-btn" id="underlineTool" title="Underline Text">
+            <i class="fas fa-underline"></i>
+          </button>
+          <button class="tool-btn" id="strikeoutTool" title="Strikeout Text">
+            <i class="fas fa-strikethrough"></i>
+          </button>
+          <button class="tool-btn" id="textTool" title="Add Text">
+            <i class="fas fa-font"></i>
+          </button>
+          <input type="color" class="tool-color" id="annotationColor" value="#ffff00" title="Annotation Color">
+        </div>
+
+        <div class="tool-separator"></div>
+
+        <div class="tool-group">
+          <button class="tool-btn" id="savePdf" title="Save PDF">
+            <i class="fas fa-save"></i>
+          </button>
+          <button class="tool-btn" id="printPdf" title="Print PDF">
+            <i class="fas fa-print"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="sidebar">
+          <div class="sidebar-section">
+            <h3><i class="fas fa-file-alt"></i> Pages</h3>
+            <div id="pageThumbnails"></div>
+          </div>
+        </div>
+
+        <div class="pdf-viewer-container">
+          <div id="uploadArea" class="upload-area">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h3>Upload Your PDF</h3>
+            <p>Drag & drop your PDF here or click to browse</p>
+          </div>
+
+          <div id="pdfViewer" class="pdf-viewer" style="display: none;">
+            <div class="loading" id="loadingIndicator" style="display: none;">
+              <div class="spinner"></div>
+              <p>Loading PDF...</p>
+            </div>
+            <div id="pdfPages"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn btn-primary" id="downloadBtn" disabled>
+          <i class="fas fa-download"></i> Download Edited PDF
+        </button>
+        <button class="btn btn-secondary" id="resetBtn">
+          <i class="fas fa-redo"></i> Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer
+    style="background-color: #f8f9fa; margin-top: 40px; padding: 50px 20px; font-family: 'Segoe UI', sans-serif; box-shadow: 0 -1px 6px rgba(0,0,0,0.1);">
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <!-- Products -->
+        <div class="col-md-4 mb-4">
+          <h5 class="text-dark">Products</h5>
+          <ul class="list-unstyled" style="line-height: 2;">
+            <li><a href="merge.html" class="text-decoration-none text-primary">Merge PDF</a></li>
+            <li><a href="compress.html" class="text-decoration-none text-primary">Compress PDF</a></li>
+            <li><a href="pdf-to-word.html" class="text-decoration-none text-primary">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html" class="text-decoration-none text-primary">Word to PDF</a></li>
+            <li><a href="edit-pdf.html" class="text-decoration-none text-primary">Other Free Tools</a></li>
+          </ul>
+        </div>
+        <!-- Get in Touch -->
+        <div class="col-md-4 mb-4">
+          <h5 class="text-dark">Get in Touch</h5>
+          <ul class="list-unstyled" style="line-height: 2;">
+            <li>Email: <a href="Mywebsite@pdftoolsonline.com" class="text-primary">Mywebsite@pdftoolsonline.com</a>
+            </li>
+            <li><a href="contact.html" class="text-primary text-decoration-none">Contact Form</a></li>
+            <li>Feedback Welcome</li>
+            <li>Secure & Anonymous</li>
+            <li>Support: Mon–Sat, 9am–6pm</li>
+          </ul>
+        </div>
+        <!-- Subscription -->
+        <div class="col-md-4 mb-4">
+          <h5 class="text-dark">Subscribe to Newsletter</h5>
+          <p style="color: #495057;">Get the latest updates on our PDF tools and features.</p>
+          <form class="d-flex flex-column flex-sm-row" onsubmit="event.preventDefault(); alert('Subscribed!');">
+            <input type="email" class="form-control me-sm-2 mb-2 mb-sm-0" placeholder="Enter your email" required>
+            <button class="btn btn-primary" type="submit">Subscribe</button>
+          </form>
+        </div>
+
+      </div>
+      <hr style="margin: 30px 0; border-color: #dee2e6;">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+
+        <!-- Social Icons -->
+        <div class="social-icons mb-3 mb-md-0">
+          <a href="https://facebook.com/yourprofile" target="_blank" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://linkedin.com/in/yourprofile" target="_blank" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://instagram.com/yourprofile" target="_blank" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+        <div class="text-center text-muted">
+          <small>&copy; 2025 Flexwave software PDFTools. We<span>❤️</span>PDF — All Rights Reserved.</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize PDF.js
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.worker.min.js';
+
+    document.addEventListener('DOMContentLoaded', function () {
+      // DOM elements
+      const fileInput = document.getElementById('fileInput');
+      const uploadArea = document.getElementById('uploadArea');
+      const pdfViewer = document.getElementById('pdfViewer');
+      const pdfPages = document.getElementById('pdfPages');
+      const pageThumbnails = document.getElementById('pageThumbnails');
+      const pageNum = document.getElementById('pageNum');
+      const pageCount = document.getElementById('pageCount');
+      const loadingIndicator = document.getElementById('loadingIndicator');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      // Tool buttons
+      const openFileBtn = document.getElementById('openFile');
+      const zoomInBtn = document.getElementById('zoomIn');
+      const zoomOutBtn = document.getElementById('zoomOut');
+      const zoomFitBtn = document.getElementById('zoomFit');
+      const zoomActualBtn = document.getElementById('zoomActual');
+      const prevPageBtn = document.getElementById('prevPage');
+      const nextPageBtn = document.getElementById('nextPage');
+      const textSelectToolBtn = document.getElementById('textSelectTool');
+      const handToolBtn = document.getElementById('handTool');
+      const highlightToolBtn = document.getElementById('highlightTool');
+      const underlineToolBtn = document.getElementById('underlineTool');
+      const strikeoutToolBtn = document.getElementById('strikeoutTool');
+      const textToolBtn = document.getElementById('textTool');
+      const annotationColor = document.getElementById('annotationColor');
+      const savePdfBtn = document.getElementById('savePdf');
+      const printPdfBtn = document.getElementById('printPdf');
+
+      // PDF variables
+      let pdfDoc = null;
+      let currentPage = 1;
+      let currentScale = 1.0;
+      let currentTool = 'select';
+      let annotations = [];
+      let isDragging = false;
+      let dragStartX, dragStartY;
+      let pdfViewport;
+      let currentCanvas = null;
+
+      // Set up event listeners
+      openFileBtn.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', handleFileSelect);
+
+      uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.style.borderColor = 'var(--primary-color)';
+        uploadArea.style.backgroundColor = 'rgba(67, 97, 238, 0.05)';
+      });
+
+      uploadArea.addEventListener('dragleave', () => {
+        uploadArea.style.borderColor = '#ccc';
+        uploadArea.style.backgroundColor = 'transparent';
+      });
+
+      uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.style.borderColor = '#ccc';
+        uploadArea.style.backgroundColor = 'transparent';
+
+        if (e.dataTransfer.files.length) {
+          fileInput.files = e.dataTransfer.files;
+          handleFileSelect();
+        }
+      });
+
+      uploadArea.addEventListener('click', () => fileInput.click());
+
+      zoomInBtn.addEventListener('click', () => zoomPDF(1.2));
+      zoomOutBtn.addEventListener('click', () => zoomPDF(0.8));
+      zoomFitBtn.addEventListener('click', () => fitToWidth());
+      zoomActualBtn.addEventListener('click', () => zoomPDF(1.0));
+      prevPageBtn.addEventListener('click', () => changePage(-1));
+      nextPageBtn.addEventListener('click', () => changePage(1));
+
+      textSelectToolBtn.addEventListener('click', () => setActiveTool('select'));
+      handToolBtn.addEventListener('click', () => setActiveTool('hand'));
+      highlightToolBtn.addEventListener('click', () => setActiveTool('highlight'));
+      underlineToolBtn.addEventListener('click', () => setActiveTool('underline'));
+      strikeoutToolBtn.addEventListener('click', () => setActiveTool('strikeout'));
+      textToolBtn.addEventListener('click', () => setActiveTool('text'));
+
+      savePdfBtn.addEventListener('click', savePDF);
+      printPdfBtn.addEventListener('click', printPDF);
+      downloadBtn.addEventListener('click', downloadPDF);
+      resetBtn.addEventListener('click', resetPDF);
+
+      // Initialize tool states
+      setActiveTool('select');
+
+      // Handle file selection
+      function handleFileSelect() {
+        const file = fileInput.files[0];
+        if (!file) return;
+
+        if (file.type !== 'application/pdf') {
+          alert('Please select a PDF file');
+          return;
+        }
+
+        uploadArea.style.display = 'none';
+        pdfViewer.style.display = 'block';
+        loadingIndicator.style.display = 'flex';
+
+        const fileReader = new FileReader();
+        fileReader.onload = function () {
+          const typedArray = new Uint8Array(this.result);
+          loadPDF(typedArray);
+        };
+        fileReader.readAsArrayBuffer(file);
+      }
+
+      // Load PDF document
+      function loadPDF(data) {
+        pdfjsLib.getDocument(data).promise.then(function (pdf) {
+          pdfDoc = pdf;
+          pageCount.textContent = pdf.numPages;
+
+          // Load first page
+          renderPage(currentPage);
+
+          // Generate thumbnails
+          generateThumbnails();
+
+          loadingIndicator.style.display = 'none';
+          downloadBtn.disabled = false;
+        }).catch(function (error) {
+          console.error('Error loading PDF:', error);
+          loadingIndicator.style.display = 'none';
+          alert('Error loading PDF. Please try another file.');
+        });
+      }
+
+      // Render PDF page
+      function renderPage(num) {
+        loadingIndicator.style.display = 'flex';
+        pdfPages.innerHTML = '';
+
+        pdfDoc.getPage(num).then(function (page) {
+          currentPage = num;
+          pageNum.textContent = num;
+
+          const viewport = page.getViewport({ scale: currentScale });
+          pdfViewport = viewport;
+
+          const canvas = document.createElement('canvas');
+          currentCanvas = canvas;
+          const context = canvas.getContext('2d');
+          canvas.height = viewport.height;
+          canvas.width = viewport.width;
+
+          const renderContext = {
+            canvasContext: context,
+            viewport: viewport
+          };
+
+          const renderTask = page.render(renderContext);
+
+          renderTask.promise.then(function () {
+            pdfPages.appendChild(canvas);
+            loadingIndicator.style.display = 'none';
+
+            // Highlight current page thumbnail
+            const thumbnails = document.querySelectorAll('.page-thumbnail');
+            thumbnails.forEach(thumb => thumb.classList.remove('active'));
+            thumbnails[num - 1].classList.add('active');
+
+            // Reapply annotations for this page
+            applyAnnotations(num);
+          });
+        });
+      }
+
+      // Generate page thumbnails
+      function generateThumbnails() {
+        pageThumbnails.innerHTML = '';
+
+        for (let i = 1; i <= pdfDoc.numPages; i++) {
+          pdfDoc.getPage(i).then(function (page) {
+            const viewport = page.getViewport(0.2);
+
+            const thumbnailCanvas = document.createElement('canvas');
+            const thumbnailContext = thumbnailCanvas.getContext('2d');
+            thumbnailCanvas.height = viewport.height;
+            thumbnailCanvas.width = viewport.width;
+
+            const renderContext = {
+              canvasContext: thumbnailContext,
+              viewport: viewport
+            };
+
+            const renderTask = page.render(renderContext);
+
+            renderTask.promise.then(function () {
+              const thumbnail = document.createElement('img');
+              thumbnail.src = thumbnailCanvas.toDataURL();
+              thumbnail.className = 'page-thumbnail';
+              thumbnail.dataset.page = i;
+
+              thumbnail.addEventListener('click', function () {
+                currentPage = parseInt(this.dataset.page);
+                renderPage(currentPage);
+              });
+
+              if (i === 1) thumbnail.classList.add('active');
+              pageThumbnails.appendChild(thumbnail);
+            });
+          });
+        }
+      }
+
+      // Change page
+      function changePage(offset) {
+        const newPage = currentPage + offset;
+        if (newPage > 0 && newPage <= pdfDoc.numPages) {
+          renderPage(newPage);
+        }
+      }
+
+      // Zoom PDF
+      function zoomPDF(scaleFactor) {
+        currentScale *= scaleFactor;
+        renderPage(currentPage);
+      }
+
+      // Fit PDF to width
+      function fitToWidth() {
+        if (!currentCanvas) return;
+
+        const containerWidth = pdfViewerContainer.clientWidth - 40; // Account for padding
+        pdfDoc.getPage(currentPage).then(function (page) {
+          const viewport = page.getViewport(1.0);
+          currentScale = containerWidth / viewport.width;
+          renderPage(currentPage);
+        });
+      }
+
+      // Set active tool
+      function setActiveTool(tool) {
+        currentTool = tool;
+
+        // Reset all tool buttons
+        const toolBtns = document.querySelectorAll('.tool-btn');
+        toolBtns.forEach(btn => btn.classList.remove('active'));
+
+        // Activate current tool button
+        switch (tool) {
+          case 'select':
+            textSelectToolBtn.classList.add('active');
+            break;
+          case 'hand':
+            handToolBtn.classList.add('active');
+            break;
+          case 'highlight':
+            highlightToolBtn.classList.add('active');
+            break;
+          case 'underline':
+            underlineToolBtn.classList.add('active');
+            break;
+          case 'strikeout':
+            strikeoutToolBtn.classList.add('active');
+            break;
+          case 'text':
+            textToolBtn.classList.add('active');
+            break;
+        }
+
+        // Set cursor style
+        pdfViewer.style.cursor = tool === 'hand' ? 'grab' : 'default';
+      }
+
+      // Handle PDF canvas mouse events
+      pdfPages.addEventListener('mousedown', handleMouseDown);
+      pdfPages.addEventListener('mousemove', handleMouseMove);
+      pdfPages.addEventListener('mouseup', handleMouseUp);
+      pdfPages.addEventListener('mouseleave', handleMouseUp);
+
+      function handleMouseDown(e) {
+        if (!currentCanvas || currentTool === 'select') return;
+
+        isDragging = true;
+        dragStartX = e.clientX - currentCanvas.getBoundingClientRect().left;
+        dragStartY = e.clientY - currentCanvas.getBoundingClientRect().top;
+
+        if (currentTool === 'hand') {
+          pdfViewer.style.cursor = 'grabbing';
+          return;
+        }
+
+        // For annotation tools, create a new annotation
+        if (['highlight', 'underline', 'strikeout', 'text'].includes(currentTool)) {
+          // In a real implementation, you would track the selection
+          // This is a simplified version that just shows the concept
+          const annotation = {
+            type: currentTool,
+            color: annotationColor.value,
+            page: currentPage,
+            x: dragStartX,
+            y: dragStartY,
+            width: 0,
+            height: 0
+          };
+
+          annotations.push(annotation);
+          applyAnnotations(currentPage);
+        }
+      }
+
+      function handleMouseMove(e) {
+        if (!isDragging || !currentCanvas) return;
+
+        const x = e.clientX - currentCanvas.getBoundingClientRect().left;
+        const y = e.clientY - currentCanvas.getBoundingClientRect().top;
+
+        if (currentTool === 'hand') {
+          // In a real implementation, you would implement panning
+          return;
+        }
+
+        // Update the current annotation dimensions
+        if (annotations.length > 0) {
+          const currentAnnotation = annotations[annotations.length - 1];
+          currentAnnotation.width = x - currentAnnotation.x;
+          currentAnnotation.height = y - currentAnnotation.y;
+          applyAnnotations(currentPage);
+        }
+      }
+
+      function handleMouseUp() {
+        isDragging = false;
+        if (currentTool === 'hand') {
+          pdfViewer.style.cursor = 'grab';
+        }
+      }
+
+      // Apply annotations to the current page
+      function applyAnnotations(pageNum) {
+        // Clear existing annotations
+        const existingAnnotations = document.querySelectorAll('.annotation');
+        existingAnnotations.forEach(ann => ann.remove());
+
+        // Filter annotations for current page
+        const pageAnnotations = annotations.filter(ann => ann.page === pageNum);
+
+        if (!currentCanvas) return;
+
+        // Create DOM elements for each annotation
+        pageAnnotations.forEach(ann => {
+          const annotationEl = document.createElement('div');
+          annotationEl.className = `annotation ${ann.type}-annotation`;
+          annotationEl.style.left = `${ann.x}px`;
+          annotationEl.style.top = `${ann.y}px`;
+          annotationEl.style.width = `${Math.abs(ann.width)}px`;
+          annotationEl.style.height = `${Math.abs(ann.height)}px`;
+          annotationEl.style.backgroundColor = ann.type === 'highlight' ? ann.color : 'transparent';
+          annotationEl.style.borderColor = ann.color;
+
+          if (ann.type === 'text') {
+            annotationEl.contentEditable = true;
+            annotationEl.textContent = 'Double-click to edit text';
+            annotationEl.style.backgroundColor = 'rgba(255, 255, 255, 0.8)';
+            annotationEl.style.border = '1px solid ' + ann.color;
+            annotationEl.style.padding = '4px';
+          }
+
+          currentCanvas.parentNode.appendChild(annotationEl);
+        });
+      }
+
+      // Save PDF (simplified - in a real app, you would use a PDF library like pdf-lib)
+      function savePDF() {
+        alert('In a complete implementation, this would save your edited PDF with annotations.');
+      }
+
+      // Print PDF
+      function printPDF() {
+        window.print();
+      }
+
+      // Download PDF (simplified)
+      function downloadPDF() {
+        alert('In a complete implementation, this would download the edited PDF.');
+      }
+
+      // Reset PDF viewer
+      function resetPDF() {
+        pdfDoc = null;
+        currentPage = 1;
+        currentScale = 1.0;
+        annotations = [];
+
+        pdfPages.innerHTML = '';
+        pageThumbnails.innerHTML = '';
+        pageNum.textContent = '1';
+        pageCount.textContent = '0';
+
+        pdfViewer.style.display = 'none';
+        uploadArea.style.display = 'block';
+        downloadBtn.disabled = true;
+
+        fileInput.value = '';
+      }
+    });
+  </script>
+</body>
+
+</html>

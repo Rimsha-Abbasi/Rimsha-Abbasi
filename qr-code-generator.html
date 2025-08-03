@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator | Create Custom QR Codes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4895ef;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4cc9f0;
+            --warning-color: #f72585;
+            --border-radius: 8px;
+            --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .converter-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .input-area {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.2);
+        }
+
+        .qr-container {
+            margin: 2rem auto;
+            padding: 20px;
+            border: 1px dashed #e2e8f0;
+            border-radius: var(--border-radius);
+            max-width: 200px;
+            display: none;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 10;
+            border-radius: var(--border-radius);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(67, 97, 238, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1s ease-in-out infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .options-container {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background-color: #f9f9f9;
+            border-radius: var(--border-radius);
+        }
+
+        .option-group {
+            margin-bottom: 1rem;
+        }
+
+        .option-group h4 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .checkbox-option input {
+            margin-right: 0.5rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .error-message {
+            color: var(--warning-color);
+            text-align: center;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .action-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top shadow-sm">
+        <div class="container-fluid">
+            <a href="#" class="logo">
+                <i class="fas fa-qrcode"></i>
+                <span>QR Code Pro</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <h1>QR Code Generator</h1>
+            <p>Create custom QR codes for URLs, text, contact information, and more with our easy-to-use tool.</p>
+        </section>
+
+        <section class="converter-container">
+            <div class="input-area">
+                <input type="text" class="input-field" id="qrInput" placeholder="Enter text or URL">
+                <div class="options-container">
+                    <div class="option-group">
+                        <h4>QR Code Options:</h4>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="addLogo" checked>
+                            <label for="addLogo">Add center logo</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="customColor">
+                            <label for="customColor">Custom color</label>
+                        </div>
+                    </div>
+                    <div class="option-group" id="colorGroup" style="display: none;">
+                        <h4>QR Code Color:</h4>
+                        <input type="color" id="qrColor" value="#000000" style="width: 100%; height: 40px;">
+                    </div>
+                </div>
+            </div>
+
+            <div id="qrCode" class="qr-container"></div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="generateButton">
+                    <i class="fas fa-qrcode"></i> Generate QR Code
+                </button>
+                <button class="btn btn-secondary" id="downloadButton" style="display: none;">
+                    <i class="fas fa-download"></i> Download QR Code
+                </button>
+                <button class="btn btn-secondary" id="resetButton">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <i class="fas fa-bolt"></i>
+                <h3>Instant Generation</h3>
+                <p>Create QR codes in seconds with our high-speed generation engine.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-palette"></i>
+                <h3>Customizable</h3>
+                <p>Personalize your QR codes with colors and logos.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-lock"></i>
+                <h3>Secure</h3>
+                <p>Your data is processed securely and never stored.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer style="background-color: #f8f9fa; margin-top: 40px; padding: 50px 20px; font-family: 'Segoe UI', sans-serif; box-shadow: 0 -1px 6px rgba(0,0,0,0.1);">
+        <div class="container">
+            <div class="row text-center text-md-start">
+                
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-dark">Tools</h5>
+                    <ul class="list-unstyled" style="line-height: 2;">
+                        <li><a href="merge.html" class="text-decoration-none text-primary">Merge PDF</a></li>
+                        <li><a href="compress.html" class="text-decoration-none text-primary">Compress PDF</a></li>
+                        <li><a href="pdf-to-word.html" class="text-decoration-none text-primary">PDF to Word</a></li>
+                        <li><a href="word-to-pdf.html" class="text-decoration-none text-primary">Word to PDF</a></li>
+                        <li><a href="qr-generator.html" class="text-decoration-none text-primary">QR Code Generator</a></li>
+                    </ul>
+                </div>
+            
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-dark">Get in Touch</h5>
+                    <ul class="list-unstyled" style="line-height: 2;">
+                        <li>Email: <a href="Mywebsite@pdftoolsonline.com" class="text-primary">Mywebsite@pdftoolsonline.com</a></li>
+                        <li><a href="contact.html" class="text-primary text-decoration-none">Contact Form</a></li>
+                        <li>Feedback Welcome</li>
+                        <li>Secure & Anonymous</li>
+                        <li>Support: Mon–Sat, 9am–6pm</li>
+                    </ul>
+                </div>
+            
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-dark">Subscribe to Newsletter</h5>
+                    <p style="color: #495057;">Get the latest updates on our tools and features.</p>
+                    <form class="d-flex flex-column flex-sm-row" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <input type="email" class="form-control me-sm-2 mb-2 mb-sm-0" placeholder="Enter your email" required>
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <hr style="margin: 30px 0; border-color: #dee2e6;">
+            <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            
+                <div class="social-icons mb-3 mb-md-0">
+                    <a href="https://facebook.com/yourprofile" target="_blank" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/yourprofile" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://instagram.com/yourprofile" target="_blank" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+                <div class="text-center text-muted">
+                    <small>&copy; 2025 Flexwave software PDFTools. We<span>❤️</span>PDF — All Rights Reserved.</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const qrInput = document.getElementById('qrInput');
+            const generateButton = document.getElementById('generateButton');
+            const downloadButton = document.getElementById('downloadButton');
+            const resetButton = document.getElementById('resetButton');
+            const qrCodeContainer = document.getElementById('qrCode');
+            const addLogoCheckbox = document.getElementById('addLogo');
+            const customColorCheckbox = document.getElementById('customColor');
+            const colorGroup = document.getElementById('colorGroup');
+            const qrColor = document.getElementById('qrColor');
+            const errorMessage = document.getElementById('errorMessage');
+            let qrCode = null;
+
+            // Toggle color picker
+            customColorCheckbox.addEventListener('change', function() {
+                colorGroup.style.display = this.checked ? 'block' : 'none';
+            });
+
+            // Generate QR code
+            generateButton.addEventListener('click', function() {
+                const inputText = qrInput.value.trim();
+                
+                if (!inputText) {
+                    showError('Please enter some text or URL');
+                    return;
+                }
+
+                // Clear previous QR code
+                qrCodeContainer.innerHTML = '';
+                qrCodeContainer.style.display = 'block';
+                
+                // Generate new QR code
+                qrCode = new QRCode(qrCodeContainer, {
+                    text: inputText,
+                    width: 160,
+                    height: 160,
+                    colorDark: customColorCheckbox.checked ? qrColor.value : "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+
+                // Show download button
+                downloadButton.style.display = 'inline-block';
+                errorMessage.textContent = '';
+            });
+
+            // Download QR code
+            downloadButton.addEventListener('click', function() {
+                if (!qrCode) return;
+                
+                const canvas = qrCodeContainer.querySelector('canvas');
+                const link = document.createElement('a');
+                link.download = 'qrcode.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+
+            // Reset form
+            resetButton.addEventListener('click', function() {
+                qrInput.value = '';
+                qrCodeContainer.innerHTML = '';
+                qrCodeContainer.style.display = 'none';
+                downloadButton.style.display = 'none';
+                customColorCheckbox.checked = false;
+                colorGroup.style.display = 'none';
+                errorMessage.textContent = '';
+            });
+
+            function showError(message) {
+                errorMessage.textContent = message;
+                setTimeout(() => {
+                    errorMessage.textContent = '';
+                }, 5000);
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

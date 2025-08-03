@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProBG Remover | Professional Background Removal Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4895ef;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4cc9f0;
+            --warning-color: #f72585;
+            --border-radius: 8px;
+            --box-shadow: 0 10px 20px rgba(73, 59, 59, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .upload-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: var(--border-radius);
+            padding: 3rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(67, 97, 238, 0.05);
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .upload-area h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .upload-area p {
+            color: #777;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .preview-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .preview-box {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .preview-box h3 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            text-align: center;
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 300px;
+            border: 1px solid #eee;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f9f9f9;
+            position: relative;
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .image-preview.empty::before {
+            content: "Preview will appear here";
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 10;
+            border-radius: var(--border-radius);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(67, 97, 238, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1s ease-in-out infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+/* Responsive adjustments */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .preview-container {
+                flex-direction: column;
+            }
+
+            .preview-box {
+                min-width: 100%;
+            }
+        }
+
+        /* Additional styling for file info */
+        .file-info {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+            text-align: center;
+        }
+
+        /* Style for download button when ready */
+        #downloadButton {
+            display: none;
+            margin-top: 1rem;
+        }
+
+        /* Error message styling */
+        .error-message {
+            color: var(--warning-color);
+            text-align: center;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top shadow-sm">
+        <div class="container-fluid">
+            <!-- <a class="navbar-brand" href="#" style="color:#057fd1">Mywebsite.com</a> -->
+            <a href="#" class="logo">
+                <i class="fas fa-magic"></i>
+                <span>ProBG Remover</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+
+                  
+
+                </ul>
+
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container">
+        <section class="hero">
+            <h1>Remove Image Backgrounds in Seconds</h1>
+            <p>Upload your image and let our AI instantly remove the background with perfect precision. No skills needed
+                - just quick, professional results.</p>
+        </section>
+
+        <section class="upload-container">
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Upload Your Image</h3>
+                <p>Drag & drop your image here or click to browse</p>
+                <input type="file" id="fileInput" accept="image/*">
+            </div>
+
+            <div class="file-info" id="fileInfo"></div>
+
+            <div class="preview-container">
+                <div class="preview-box">
+                    <h3>Original Image</h3>
+                    <div class="image-preview empty" id="originalPreview"></div>
+                </div>
+                <div class="preview-box">
+                    <h3>Background Removed</h3>
+                    <div class="image-preview empty" id="resultPreview">
+                        <div class="loading" id="loadingIndicator" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>Processing your image...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="removeBgButton" disabled>
+                    <i class="fas fa-magic"></i> Remove Background
+                </button>
+                <button class="btn btn-secondary" id="resetButton" disabled>
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+                <a href="#" class="btn btn-primary" id="downloadButton" download="background_removed.png"
+                    style="display: none;">
+                    <i class="fas fa-download"></i> Download Result
+                </a>
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <i class="fas fa-bolt"></i>
+                <h3>Lightning Fast</h3>
+                <p>Get results in seconds with our powerful AI technology. No waiting, no delays.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-cut"></i>
+                <h3>Precision Edges</h3>
+                <p>Perfect cutouts every time, even for complex subjects like hair or fur.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-lock"></i>
+                <h3>Secure Processing</h3>
+                <p>Your images are processed securely and never stored permanently.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p class="copyright">© 2025 ProBG Remover. All rights reserved.</p>
+        </div>
+    </footer> -->
+
+    <footer
+        style="background-color: #f8f9fa; margin-top: 40px; padding: 50px 20px; font-family: 'Segoe UI', sans-serif; box-shadow: 0 -1px 6px rgba(0,0,0,0.1);">
+        <div class="container">
+            <div class="row text-center text-md-start">
+                <!-- Products -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-dark">Tools</h5>
+                    <ul class="list-unstyled" style="line-height: 2;">
+                        <li><a href="merge.html" class="text-decoration-none text-primary">Merge PDF</a></li>
+                        <li><a href="compress.html" class="text-decoration-none text-primary">Compress PDF</a></li>
+                        <li><a href="pdf-to-word.html" class="text-decoration-none text-primary">PDF to Word</a></li>
+                        <li><a href="word-to-pdf.html" class="text-decoration-none text-primary">Word to PDF</a></li>
+                        <li><a href="edit-pdf.html" class="text-decoration-none text-primary">Other Free Tools</a></li>
+                    </ul>
+                </div>
+                <!-- Get in Touch -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-dark">Get in Touch</h5>
+                    <ul class="list-unstyled" style="line-height: 2;">
+                        <li>Email: <a href="Mywebsite@pdftoolsonline.com"
+                                class="text-primary">Mywebsite@pdftoolsonline.com</a>
+                        </li>
+                        <li><a href="contact.html" class="text-primary text-decoration-none">Contact Form</a></li>
+                        <li>Feedback Welcome</li>
+                        <li>Secure & Anonymous</li>
+                        <li>Support: Mon–Sat, 9am–6pm</li>
+                    </ul>
+                </div>
+                <!-- Subscription -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-dark">Subscribe to Newsletter</h5>
+                    <p style="color: #495057;">Get the latest updates on our PDF tools and features.</p>
+                    <form class="d-flex flex-column flex-sm-row"
+                        onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <input type="email" class="form-control me-sm-2 mb-2 mb-sm-0" placeholder="Enter your email"
+                            required>
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </form>
+                </div>
+
+            </div>
+            <hr style="margin: 30px 0; border-color: #dee2e6;">
+            <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+
+                <!-- Social Icons -->
+                <div class="social-icons mb-3 mb-md-0">
+                    <a href="https://facebook.com/yourprofile" target="_blank" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/yourprofile" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://instagram.com/yourprofile" target="_blank" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+                <div class="text-center text-muted">
+                    <small>&copy; 2025 Flexwave software PDFTools. We<span>❤️</span>PDF — All Rights Reserved.</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // DOM elements
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const fileInfo = document.getElementById('fileInfo');
+            const originalPreview = document.getElementById('originalPreview');
+            const resultPreview = document.getElementById('resultPreview');
+            const removeBgButton = document.getElementById('removeBgButton');
+            const resetButton = document.getElementById('resetButton');
+            const downloadButton = document.getElementById('downloadButton');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const errorMessage = document.getElementById('errorMessage');
+
+            // API configuration
+            const API_KEY = 'xMJwLN1tobAPcZUKGbKPfrvh'; // Replace with your actual API key
+            const API_URL = 'https://api.remove.bg/v1.0/removebg';
+
+            // Handle drag and drop events
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = (--primary - color);
+                uploadArea.style.backgroundColor = 'rgba(67, 97, 238, 0.05)';
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.style.borderColor = '#ccc';
+                uploadArea.style.backgroundColor = 'transparent';
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#ccc';
+                uploadArea.style.backgroundColor = 'transparent';
+
+                if (e.dataTransfer.files.length) {
+                    fileInput.files = e.dataTransfer.files;
+                    handleFileSelection();
+                }
+            });
+
+            // Handle click on upload area
+            uploadArea.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            // Handle file selection
+            fileInput.addEventListener('change', handleFileSelection);
+
+            function handleFileSelection() {
+                const file = fileInput.files[0];
+                if (!file) return;
+
+                // Check if file is an image
+                if (!file.type.match('image.*')) {
+                    showError('Please select an image file (JPEG, PNG, etc.)');
+                    return;
+                }
+
+                // Display file info
+                fileInfo.textContent = `${file.name} (${formatFileSize(file.size)})`;
+
+                // Display preview
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    originalPreview.innerHTML = '';
+                    originalPreview.classList.remove('empty');
+
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    originalPreview.appendChild(img);
+
+                    // Enable buttons
+                    removeBgButton.disabled = false;
+                    resetButton.disabled = false;
+
+                    // Clear any previous results
+                    resultPreview.innerHTML = '';
+                    resultPreview.classList.add('empty');
+                    downloadButton.style.display = 'none';
+                    errorMessage.textContent = '';
+                };
+                reader.readAsDataURL(file);
+            }
+
+            // Handle background removal
+            removeBgButton.addEventListener('click', removeBackground);
+
+            async function removeBackground() {
+                const file = fileInput.files[0];
+                if (!file) return;
+
+                // Show loading indicator
+                loadingIndicator.style.display = 'flex';
+                errorMessage.textContent = '';
+
+                try {
+                    const formData = new FormData();
+                    formData.append('image_file', file);
+                    formData.append('size', 'auto');
+
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: {
+                            'X-Api-Key': API_KEY
+                        },
+                        body: formData
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API Error: ${response.status}`);
+                    }
+
+                    const blob = await response.blob();
+                    const resultUrl = URL.createObjectURL(blob);
+
+                    // Display result
+                    resultPreview.innerHTML = '';
+                    resultPreview.classList.remove('empty');
+
+                    const resultImg = document.createElement('img');
+                    resultImg.src = resultUrl;
+                    resultPreview.appendChild(resultImg);
+
+                    // Set up download
+                    downloadButton.href = resultUrl;
+                    downloadButton.style.display = 'inline-block';
+
+                } catch (error) {
+                    console.error('Error removing background:', error);
+                    showError('Failed to remove background. Please try again or use a different image.');
+                } finally {
+                    loadingIndicator.style.display = 'none';
+                }
+            }
+
+            // Handle reset
+            resetButton.addEventListener('click', resetAll);
+
+            function resetAll() {
+                fileInput.value = '';
+                fileInfo.textContent = '';
+                originalPreview.innerHTML = '';
+                originalPreview.classList.add('empty');
+                resultPreview.innerHTML = '';
+                resultPreview.classList.add('empty');
+                removeBgButton.disabled = true;
+                resetButton.disabled = true;
+                downloadButton.style.display = 'none';
+                errorMessage.textContent = '';
+            }
+
+            // Helper functions
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            function showError(message) {
+                errorMessage.textContent = message;
+                setTimeout(() => {
+                    errorMessage.textContent = '';
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+
+</html>

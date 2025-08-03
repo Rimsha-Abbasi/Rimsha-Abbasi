@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regex Tester | Test Regular Expressions Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4895ef;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4cc9f0;
+            --warning-color: #f72585;
+            --border-radius: 8px;
+            --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .container {
+            max-width: 1900px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark-color);
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .tool-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .input-group input, 
+        .input-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-family: monospace;
+        }
+
+        .input-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .result-container {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .match-results {
+            margin-top: 1rem;
+        }
+
+        .match-item {
+            padding: 0.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            font-family: monospace;
+        }
+
+        .match-item:last-child {
+            border-bottom: none;
+        }
+
+        .match-highlight {
+            background-color: #fff3bf;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+
+        .regex-flags {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .flag-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .flag-option input {
+            margin: 0;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .action-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn {
+                width: 100%;
+            }
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top shadow-sm">
+        <div class="container-fluid">
+            <a href="#" class="logo">
+                <i class="fas fa-code"></i>
+                <span>Regex Tester</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <h1>Regular Expression Tester</h1>
+            <p>Test and debug your regular expressions in real-time with our powerful regex testing tool</p>
+        </section>
+
+        <section class="tool-container">
+            <div class="input-group">
+                <label for="regexPattern">Regular Expression</label>
+                <input type="text" id="regexPattern" class="form-control" placeholder="Enter your regex pattern" value="\b\w{4}\b">
+            </div>
+
+            <div class="regex-flags">
+                <div class="flag-option">
+                    <input type="checkbox" id="globalFlag" checked>
+                    <label for="globalFlag">Global (g)</label>
+                </div>
+                <div class="flag-option">
+                    <input type="checkbox" id="caseInsensitiveFlag">
+                    <label for="caseInsensitiveFlag">Case Insensitive (i)</label>
+                </div>
+                <div class="flag-option">
+                    <input type="checkbox" id="multilineFlag">
+                    <label for="multilineFlag">Multiline (m)</label>
+                </div>
+                <div class="flag-option">
+                    <input type="checkbox" id="dotAllFlag">
+                    <label for="dotAllFlag">Dot All (s)</label>
+                </div>
+                <div class="flag-option">
+                    <input type="checkbox" id="unicodeFlag">
+                    <label for="unicodeFlag">Unicode (u)</label>
+                </div>
+                <div class="flag-option">
+                    <input type="checkbox" id="stickyFlag">
+                    <label for="stickyFlag">Sticky (y)</label>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="testText">Test Text</label>
+                <textarea id="testText" class="form-control" placeholder="Enter text to test your regex against">The quick brown fox jumps over the lazy dog. The five boxing wizards jump quickly.</textarea>
+            </div>
+
+            <div class="action-buttons">
+                <button id="testRegexBtn" class="btn btn-primary">
+                    <i class="fas fa-play"></i> Test Regex
+                </button>
+                <button id="clearBtn" class="btn btn-secondary">
+                    <i class="fas fa-broom"></i> Clear
+                </button>
+                <button id="copyRegexBtn" class="btn btn-secondary">
+                    <i class="fas fa-copy"></i> Copy Regex
+                </button>
+            </div>
+
+            <div id="resultContainer" class="result-container">
+                <div id="matchCount">0 matches found</div>
+                <div id="matchResults" class="match-results"></div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <i class="fas fa-bolt"></i>
+                <h3>Real-time Testing</h3>
+                <p>See regex matches instantly as you type with live highlighting of results.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-flag"></i>
+                <h3>All Flags Supported</h3>
+                <p>Test with global, case insensitive, multiline, and other regex flags.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-lock"></i>
+                <h3>Privacy Focused</h3>
+                <p>All processing happens in your browser - your data never leaves your device.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer style="background-color: #f8f9fa; margin-top: 40px; padding: 50px 20px; font-family: 'Segoe UI', sans-serif; box-shadow: 0 -1px 6px rgba(0,0,0,0.1);">
+        <div class="container">
+            <div class="row text-center text-md-start">
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-dark">Tools</h5>
+                    <ul class="list-unstyled" style="line-height: 2;">
+                        <li><a href="merge.html" class="text-decoration-none text-primary">Merge PDF</a></li>
+                        <li><a href="compress.html" class="text-decoration-none text-primary">Compress PDF</a></li>
+                        <li><a href="pdf-to-word.html" class="text-decoration-none text-primary">PDF to Word</a></li>
+                        <li><a href="color-picker.html" class="text-decoration-none text-primary">Color Picker</a></li>
+                        <li><a href="qr-generator.html" class="text-decoration-none text-primary">Other Free Tools</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-dark">Get in Touch</h5>
+                    <ul class="list-unstyled" style="line-height: 2;">
+                        <li>Email: <a href="Mywebsite@pdftoolsonline.com" class="text-primary">Mywebsite@pdftoolsonline.com</a></li>
+                        <li><a href="contact.html" class="text-primary text-decoration-none">Contact Form</a></li>
+                        <li>Feedback Welcome</li>
+                        <li>Secure & Anonymous</li>
+                        <li>Support: Mon–Sat, 9am–6pm</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-dark">Subscribe to Newsletter</h5>
+                    <p style="color: #495057;">Get the latest updates on our tools and features.</p>
+                    <form class="d-flex flex-column flex-sm-row" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <input type="email" class="form-control me-sm-2 mb-2 mb-sm-0" placeholder="Enter your email" required>
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <hr style="margin: 30px 0; border-color: #dee2e6;">
+            <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <div class="social-icons mb-3 mb-md-0">
+                    <a href="https://facebook.com/yourprofile" target="_blank" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/yourprofile" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://instagram.com/yourprofile" target="_blank" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+                <div class="text-center text-muted">
+                    <small>&copy; 2025 Flexwave software PDFTools. We<span>❤️</span>PDF — All Rights Reserved.</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const regexPatternInput = document.getElementById('regexPattern');
+            const testTextInput = document.getElementById('testText');
+            const testRegexBtn = document.getElementById('testRegexBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const copyRegexBtn = document.getElementById('copyRegexBtn');
+            const matchCount = document.getElementById('matchCount');
+            const matchResults = document.getElementById('matchResults');
+            const flagCheckboxes = document.querySelectorAll('.regex-flags input[type="checkbox"]');
+
+            // Initial test
+            testRegex();
+
+            // Test regex when any input changes
+            regexPatternInput.addEventListener('input', testRegex);
+            testTextInput.addEventListener('input', testRegex);
+            flagCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', testRegex);
+            });
+
+            // Test button click
+            testRegexBtn.addEventListener('click', testRegex);
+
+            // Clear button
+            clearBtn.addEventListener('click', function() {
+                regexPatternInput.value = '';
+                testTextInput.value = '';
+                matchCount.textContent = '0 matches found';
+                matchResults.innerHTML = '';
+            });
+
+            // Copy regex button
+            copyRegexBtn.addEventListener('click', function() {
+                navigator.clipboard.writeText(regexPatternInput.value);
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                }, 2000);
+            });
+
+            function testRegex() {
+                const pattern = regexPatternInput.value;
+                const text = testTextInput.value;
+                
+                if (!pattern || !text) {
+                    matchCount.textContent = '0 matches found';
+                    matchResults.innerHTML = '';
+                    return;
+                }
+
+                try {
+                    // Get selected flags
+                    let flags = '';
+                    if (document.getElementById('globalFlag').checked) flags += 'g';
+                    if (document.getElementById('caseInsensitiveFlag').checked) flags += 'i';
+                    if (document.getElementById('multilineFlag').checked) flags += 'm';
+                    if (document.getElementById('dotAllFlag').checked) flags += 's';
+                    if (document.getElementById('unicodeFlag').checked) flags += 'u';
+                    if (document.getElementById('stickyFlag').checked) flags += 'y';
+
+                    const regex = new RegExp(pattern, flags);
+                    const matches = [...text.matchAll(regex)];
+                    
+                    if (matches.length === 0) {
+                        matchCount.textContent = '0 matches found';
+                        matchResults.innerHTML = '<div class="match-item">No matches found</div>';
+                        return;
+                    }
+
+                    matchCount.textContent = `${matches.length} ${matches.length === 1 ? 'match' : 'matches'} found`;
+                    
+                    // Highlight matches in the text
+                    let highlightedText = text;
+                    const matchPositions = [];
+                    
+                    // We need to process matches in reverse order to avoid offset issues when inserting HTML
+                    [...matches].reverse().forEach(match => {
+                        const start = match.index;
+                        const end = start + match[0].length;
+                        matchPositions.unshift({ start, end });
+                        
+                        highlightedText = highlightedText.substring(0, start) + 
+                                         `<span class="match-highlight">${highlightedText.substring(start, end)}</span>` + 
+                                         highlightedText.substring(end);
+                    });
+
+                    // Display matches with context
+                    matchResults.innerHTML = '';
+                    
+                    // Option 1: Show the entire text with highlights
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'match-item';
+                    resultItem.innerHTML = highlightedText;
+                    matchResults.appendChild(resultItem);
+                    
+                    // Option 2: List each match separately (uncomment to use)
+                
+                    matches.forEach((match, index) => {
+                        const resultItem = document.createElement('div');
+                        resultItem.className = 'match-item';
+                        
+                        const contextStart = Math.max(0, match.index - 20);
+                        const contextEnd = Math.min(text.length, match.index + match[0].length + 20);
+                        const context = text.substring(contextStart, contextEnd);
+                        
+                        let displayText = context;
+                        if (contextStart > 0) displayText = '...' + displayText;
+                        if (contextEnd < text.length) displayText = displayText + '...';
+                        
+                        displayText = displayText.replace(
+                            match[0], 
+                            `<span class="match-highlight">${match[0]}</span>`
+                        );
+                        
+                        resultItem.innerHTML = `<strong>Match ${index + 1}:</strong> ${displayText}`;
+                        matchResults.appendChild(resultItem);
+                    });
+                
+                    
+                } catch (error) {
+                    matchCount.textContent = 'Error in regular expression';
+                    matchResults.innerHTML = `<div class="match-item" style="color: var(--warning-color);">${error.message}</div>`;
+                }
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
